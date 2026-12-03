@@ -662,7 +662,21 @@ function sprite(c,kind,x,y,radius,angle=0,impact=0,opacity=1,b=null){
  c.shadowColor='#7055814f';c.shadowBlur=radius*.22;c.shadowOffsetY=radius*.12;
  if(kind===-2){if(!asset(c,13,0,0,radius*2.20))special(c,kind,radius);c.restore();return;}
  if(kind<0){special(c,kind,radius);c.restore();return;}
- if(kind===7&&b?.skin===CHRISTMAS_SKIN_INDEX&&asset(c,3,0,0,radius*2.34)){const r=radius;c.shadowBlur=0;const g=c.createLinearGradient(-r,-r,r,0);g.addColorStop(0,'#ff9da9');g.addColorStop(.5,'#e94d68');g.addColorStop(1,'#a92d50');c.fillStyle=g;c.beginPath();c.moveTo(-r*.8,-r*.55);c.quadraticCurveTo(-r*.48,-r*1.65,r*.27,-r*1.42);c.quadraticCurveTo(r*.78,-r*1.28,r*.83,-r*.73);c.lineTo(r*.58,-r*.52);c.closePath();c.fill();c.fillStyle='#fff9f4';c.beginPath();c.ellipse(0,-r*.59,r*.86,r*.17,0,0,Math.PI*2);c.fill();c.beginPath();c.arc(r*.82,-r*.75,r*.19,0,Math.PI*2);c.fill();c.restore();return;}if(kind===7&&b?.skin===HALLOWEEN_SKIN_INDEX&&pumpkinSpriteReady){
+ if(kind===7&&b?.skin===CHRISTMAS_SKIN_INDEX&&asset(c,3,0,0,radius*2.34)){
+ c.save();c.scale(radius,radius);c.shadowBlur=0;c.shadowOffsetY=0;
+ const g=c.createLinearGradient(-.8,-1.5,.65,-.45);g.addColorStop(0,'#ffb0b7');g.addColorStop(.28,'#f66b7d');g.addColorStop(.65,'#d83a56');g.addColorStop(1,'#922b49');
+ c.fillStyle=g;c.beginPath();c.moveTo(-.82,-.56);c.bezierCurveTo(-.65,-1.2,-.37,-1.65,.17,-1.49);c.bezierCurveTo(.59,-1.42,.86,-1.13,.91,-.76);c.quadraticCurveTo(.65,-.94,.47,-.72);c.lineTo(.73,-.53);c.closePath();c.fill();
+ c.lineCap='round';c.strokeStyle='#a72c49';c.lineWidth=.045;c.beginPath();c.moveTo(.12,-1.43);c.quadraticCurveTo(.47,-1.2,.47,-.72);c.stroke();
+ c.strokeStyle='#ffb3bb';c.lineWidth=.065;c.beginPath();c.moveTo(-.55,-.86);c.quadraticCurveTo(-.35,-1.36,-.03,-1.38);c.stroke();
+ c.strokeStyle='#f9a0a9';c.lineWidth=.018;c.setLineDash([.045,.035]);c.beginPath();c.moveTo(-.66,-.69);c.quadraticCurveTo(-.45,-1.26,-.12,-1.4);c.stroke();c.setLineDash([]);
+ const fur=c.createLinearGradient(0,-.8,0,-.36);fur.addColorStop(0,'#ffffff');fur.addColorStop(.48,'#fff8f4');fur.addColorStop(1,'#e1cedb');
+ c.fillStyle=fur;c.beginPath();c.ellipse(0,-.57,.87,.19,0,0,Math.PI*2);c.fill();
+ for(let i=0;i<13;i++){const x=-.78+i*.13;const y=-.55+.035*Math.cos(i*1.7);c.fillStyle=i%2?'#fffdf9':'#f6edf0';c.beginPath();c.arc(x,y,.10,0,Math.PI*2);c.fill();}
+ const pom=c.createRadialGradient(.84,-.86,.02,.91,-.77,.25);pom.addColorStop(0,'#fff');pom.addColorStop(.55,'#fff9f5');pom.addColorStop(1,'#d8c6d5');c.fillStyle=pom;c.beginPath();c.arc(.91,-.77,.23,0,Math.PI*2);c.fill();
+ for(let i=0;i<9;i++){const t=i*Math.PI*2/9;c.fillStyle=pom;c.beginPath();c.arc(.91+.17*Math.cos(t),-.77+.17*Math.sin(t),.075,0,Math.PI*2);c.fill();}
+ c.fillStyle='#fff';c.beginPath();c.ellipse(.84,-.86,.065,.038,-.5,0,Math.PI*2);c.fill();
+ c.restore();c.restore();return;
+ }if(kind===7&&b?.skin===HALLOWEEN_SKIN_INDEX&&pumpkinSpriteReady){
   // Preserve the approved PNG's shape, transparent edges and original expression.
   // Stem extends above the standard Squishy body, as with other costume skins.
   const width=radius*2.32,height=width*(209/224);
